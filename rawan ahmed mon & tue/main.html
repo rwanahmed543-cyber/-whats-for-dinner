@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What's For Dinner</title>
+
+    <!-- Icon -->
+    <link rel="icon" href="./images/favicon.png">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container-fluid">
+            <div class="row align-items-center py-3">
+                <div class="col">
+                    <div class="d-flex align-items-center">
+                        <div class="brand-icon">
+                            <i class="fas fa-utensils text-white fs-4"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h1 class="h5 h2-md mb-0 fw-bold">What's For Dinner</h1>
+                            <p class="small text-muted mb-0">Your daily meal inspiration</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="col-auto d-none d-md-flex align-items-center gap-3">
+                    <button class="nav-btn">
+                        <i class="fas fa-bookmark"></i>
+                    </button>
+                    <button class="nav-btn">
+                        <i class="fas fa-clock-rotate-left"></i>
+                    </button>
+                    <button class="nav-btn">
+                        <i class="fas fa-gear"></i>
+                    </button>
+                    <img src="Images/avatar-4.jpeg" alt="Profile" class="profile-img">
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="col-auto d-md-none">
+                    <button class="nav-btn" type="button" data-bs-toggle="collapse" data-bs-target="#mobileMenu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Navigation Menu -->
+            <div class="collapse d-md-none border-top pt-3" id="mobileMenu">
+                <div class="d-flex flex-column gap-3 pb-3">
+                    <button class="nav-btn text-start">
+                        <i class="fas fa-bookmark me-2"></i>
+                        <span>Saved Recipes</span>
+                    </button>
+                    <button class="nav-btn text-start">
+                        <i class="fas fa-clock-rotate-left me-2"></i>
+                        <span>Recent</span>
+                    </button>
+                    <button class="nav-btn text-start">
+                        <i class="fas fa-gear me-2"></i>
+                        <span>Settings</span>
+                    </button>
+                    <button class="nav-btn text-start">
+                        <img src="Images/avatar-4.jpeg" alt="Profile" class="profile-img me-2" style="width: 32px; height: 32px;">
+                        <span>Profile</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container my-4">
+        <section class="recipe-card">
+            <div class="row g-0">
+                <!-- Recipe Image Column -->
+                <div class="col-lg-5">
+                    <div class="recipe-image-container">
+                        <img id="recipe-image" src="Images/shrimp-scampi.jpeg" alt="Shrimp Scampi" class="recipe-image">
+                        
+                        <!-- Rating Badge -->
+                        <div class="rating-badge">
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="fas fa-star text-warning"></i>
+                                <span class="fw-semibold" id="rating-average">4.8</span>
+                                <span class="text-muted small" id="rating-quantity">(356 reviews)</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Info Overlay -->
+                        <div class="info-overlay">
+                            <div class="row g-3">
+                                <div class="col-4">
+                                    <div class="info-item">
+                                        <i class="fas fa-clock info-icon text-warning"></i>
+                                        <p class="small text-muted mb-0">Prep Time</p>
+                                        <p class="fw-bold mb-0" id="prep-time-display">10 min</p>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="info-item">
+                                        <i class="fas fa-fire-burner info-icon text-danger"></i>
+                                        <p class="small text-muted mb-0">Cook Time</p>
+                                        <p class="fw-bold mb-0" id="cook-time-display">15 min</p>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="info-item">
+                                        <i class="fas fa-users info-icon text-primary"></i>
+                                        <p class="small text-muted mb-0">Servings</p>
+                                        <p class="fw-bold mb-0" id="servings-display">2 people</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recipe Content Column -->
+                <div class="col-lg-7">
+                    <div class="recipe-content">
+                        <!-- Recipe Header -->
+                        <div class="d-flex flex-column flex-md-row gap-3 justify-content-between mb-4">
+                            <div>
+                                <div class="d-flex gap-2 mb-3">
+                                    <span class="badge-custom badge-easy" id="difficulty-badge">Easy</span>
+                                    <span class="badge-custom badge-category" id="category-badge">Seafood</span>
+                                </div>
+                                <h3 class="h2 fw-bold mb-2" id="recipe-name">Shrimp Scampi</h3>
+                                <p class="text-muted" id="recipe-description">Garlicky shrimp in white wine butter sauce</p>
+                            </div>
+                            <div class="d-flex gap-2 align-self-end align-self-md-center">
+                                <button class="action-btn">
+                                    <i class="fas fa-bookmark text-warning"></i>
+                                </button>
+                                <button class="action-btn">
+                                    <i class="fas fa-share-nodes text-warning"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Time Warning -->
+                        <div id="time-warning" class="warning-alert mb-4 d-none">
+                            <div class="d-flex align-items-start">
+                                <i class="fas fa-triangle-exclamation text-danger fs-4 me-3"></i>
+                                <div>
+                                    <p class="fw-semibold text-danger mb-1">Extended Preparation Time</p>
+                                    <p class="small text-danger mb-0">This recipe requires more than 45 minutes to prepare. Plan accordingly!</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tabs -->
+                        <ul class="nav nav-tabs mb-3" role="tablist">
+                            <li class="nav-item flex-fill" role="presentation">
+                                <button class="nav-link active w-100" data-bs-toggle="tab" data-bs-target="#ingredients" type="button">
+                                    <i class="fas fa-list-check me-1"></i>
+                                    <span class="d-none d-sm-inline">Ingredients</span>
+                                </button>
+                            </li>
+                            <li class="nav-item flex-fill" role="presentation">
+                                <button class="nav-link w-100" data-bs-toggle="tab" data-bs-target="#instructions" type="button">
+                                    <i class="fas fa-book-open me-1"></i>
+                                    <span class="d-none d-sm-inline">Instructions</span>
+                                </button>
+                            </li>
+                            <li class="nav-item flex-fill" role="presentation">
+                                <button class="nav-link w-100" data-bs-toggle="tab" data-bs-target="#nutrition" type="button">
+                                    <i class="fas fa-chart-pie me-1"></i>
+                                    <span class="d-none d-sm-inline">Nutrition</span>
+                                </button>
+                            </li>
+                            <li class="nav-item flex-fill" role="presentation">
+                                <button class="nav-link w-100" data-bs-toggle="tab" data-bs-target="#tips" type="button">
+                                    <i class="fas fa-lightbulb me-1"></i>
+                                    <span class="d-none d-sm-inline">Tips</span>
+                                </button>
+                            </li>
+                        </ul>
+
+                        <!-- Tab Content -->
+                        <div class="tab-content">
+                            <!-- Ingredients Tab -->
+                            <div class="tab-pane fade show active tab-content-area" id="ingredients">
+                                <div class="ingredients-box">
+                                    <ul class="list-unstyled mb-0" id="ingredients-list">
+                                        <li class="ingredient-item">
+                                            <div class="ingredient-number">1</div>
+                                            <span class="text-secondary">400g large shrimp, peeled</span>
+                                        </li>
+                                        <li class="ingredient-item">
+                                            <div class="ingredient-number">2</div>
+                                            <span class="text-secondary">300g linguine pasta</span>
+                                        </li>
+                                        <li class="ingredient-item">
+                                            <div class="ingredient-number">3</div>
+                                            <span class="text-secondary">6 cloves garlic, minced</span>
+                                        </li>
+                                        <li class="ingredient-item">
+                                            <div class="ingredient-number">4</div>
+                                            <span class="text-secondary">1/2 cup white wine</span>
+                                        </li>
+                                        <li class="ingredient-item">
+                                            <div class="ingredient-number">5</div>
+                                            <span class="text-secondary">4 tablespoons butter</span>
+                                        </li>
+                                        <li class="ingredient-item">
+                                            <div class="ingredient-number">6</div>
+                                            <span class="text-secondary">2 tablespoons olive oil</span>
+                                        </li>
+                                        <li class="ingredient-item">
+                                            <div class="ingredient-number">7</div>
+                                            <span class="text-secondary">Fresh parsley, chopped</span>
+                                        </li>
+                                        <li class="ingredient-item">
+                                            <div class="ingredient-number">8</div>
+                                            <span class="text-secondary">Lemon juice and zest</span>
+                                        </li>
+                                        <li class="ingredient-item">
+                                            <div class="ingredient-number">9</div>
+                                            <span class="text-secondary">Red pepper flakes</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Instructions Tab -->
+                            <div class="tab-pane fade tab-content-area" id="instructions">
+                                <div id="instructions-list">
+                                    <div class="instruction-item">
+                                        <div class="instruction-number">1</div>
+                                        <div class="pt-2">
+                                            <p class="text-secondary mb-0">Cook linguine according to package directions. Reserve 1 cup pasta water.</p>
+                                        </div>
+                                    </div>
+                                    <div class="instruction-item">
+                                        <div class="instruction-number">2</div>
+                                        <div class="pt-2">
+                                            <p class="text-secondary mb-0">Heat olive oil and 2 tablespoons butter in a large pan. Add garlic and red pepper flakes, cook for 1 minute.</p>
+                                        </div>
+                                    </div>
+                                    <div class="instruction-item">
+                                        <div class="instruction-number">3</div>
+                                        <div class="pt-2">
+                                            <p class="text-secondary mb-0">Add shrimp, cook until pink on both sides, about 3-4 minutes. Remove and set aside.</p>
+                                        </div>
+                                    </div>
+                                    <div class="instruction-item">
+                                        <div class="instruction-number">4</div>
+                                        <div class="pt-2">
+                                            <p class="text-secondary mb-0">Add white wine to pan, simmer for 2 minutes. Add remaining butter and lemon juice.</p>
+                                        </div>
+                                    </div>
+                                    <div class="instruction-item">
+                                        <div class="instruction-number">5</div>
+                                        <div class="pt-2">
+                                            <p class="text-secondary mb-0">Return shrimp to pan, add cooked pasta and toss. Add pasta water if needed.</p>
+                                        </div>
+                                    </div>
+                                    <div class="instruction-item">
+                                        <div class="instruction-number">6</div>
+                                        <div class="pt-2">
+                                            <p class="text-secondary mb-0">Garnish with parsley, lemon zest, and serve immediately.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Nutrition Tab -->
+                            <div class="tab-pane fade tab-content-area" id="nutrition">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <div class="nutrition-card">
+                                            <div class="d-flex align-items-center">
+                                                <div class="nutrition-icon bg-warning bg-opacity-25">
+                                                    <i class="fas fa-fire text-warning"></i>
+                                                </div>
+                                                <span class="text-secondary fw-medium">Calories</span>
+                                            </div>
+                                            <span class="fs-5 fw-bold" id="calories-value">520 kcal</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="nutrition-card">
+                                            <div class="d-flex align-items-center">
+                                                <div class="nutrition-icon bg-primary bg-opacity-25">
+                                                    <i class="fas fa-dumbbell text-primary"></i>
+                                                </div>
+                                                <span class="text-secondary fw-medium">Protein</span>
+                                            </div>
+                                            <span class="fs-5 fw-bold" id="protein-value">36g</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="nutrition-card">
+                                            <div class="d-flex align-items-center">
+                                                <div class="nutrition-icon bg-warning bg-opacity-25">
+                                                    <i class="fas fa-wheat-awn text-warning"></i>
+                                                </div>
+                                                <span class="text-secondary fw-medium">Carbs</span>
+                                            </div>
+                                            <span class="fs-5 fw-bold" id="carbs-value">54g</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="nutrition-card">
+                                            <div class="d-flex align-items-center">
+                                                <div class="nutrition-icon bg-danger bg-opacity-25">
+                                                    <i class="fas fa-droplet text-danger"></i>
+                                                </div>
+                                                <span class="text-secondary fw-medium">Fat</span>
+                                            </div>
+                                            <span class="fs-5 fw-bold" id="fat-value">18g</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="nutrition-card">
+                                            <div class="d-flex align-items-center">
+                                                <div class="nutrition-icon bg-success bg-opacity-25">
+                                                    <i class="fas fa-seedling text-success"></i>
+                                                </div>
+                                                <span class="text-secondary fw-medium">Fiber</span>
+                                            </div>
+                                            <span class="fs-5 fw-bold" id="fiber-value">3g</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="nutrition-card">
+                                            <div class="d-flex align-items-center">
+                                                <div class="nutrition-icon bg-info bg-opacity-25">
+                                                    <i class="fas fa-cube text-info"></i>
+                                                </div>
+                                                <span class="text-secondary fw-medium">Sodium</span>
+                                            </div>
+                                            <span class="fs-5 fw-bold" id="sodium-value">620mg</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tips Tab -->
+                            <div class="tab-pane fade tab-content-area" id="tips">
+                                <div id="tips-list">
+                                    <div class="tip-item">
+                                        <i class="fas fa-circle-check text-warning fs-5 me-3 mt-1"></i>
+                                        <p class="text-secondary mb-0">Don't overcook shrimp - they cook very quickly</p>
+                                    </div>
+                                    <div class="tip-item">
+                                        <i class="fas fa-circle-check text-warning fs-5 me-3 mt-1"></i>
+                                        <p class="text-secondary mb-0">Use good quality white wine for best flavor</p>
+                                    </div>
+                                    <div class="tip-item">
+                                        <i class="fas fa-circle-check text-warning fs-5 me-3 mt-1"></i>
+                                        <p class="text-secondary mb-0">Toss pasta in sauce for maximum flavor absorption</p>
+                                    </div>
+                                    <div class="tip-item">
+                                        <i class="fas fa-circle-check text-warning fs-5 me-3 mt-1"></i>
+                                        <p class="text-secondary mb-0">Add extra lemon for bright, fresh taste</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Button -->
+                        <div class="border-top pt-4 mt-4">
+                            <button id="try-another-btn" class="btn btn-primary-custom">
+                                <i class="fas fa-rotate me-2"></i>
+                                Try Another Recipe
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/index.js"></script>
+      
+</body>
+</html>
